@@ -1,0 +1,18 @@
+http:
+  listener:
+    port: "8081"
+    host: "0.0.0.0"
+
+  systemRequest:
+    port: "8083"
+    host: "0.0.0.0"
+    path: "/api/oms-orders"
+
+  processRequestPost:
+    port: "8082"
+    host: "0.0.0.0"
+    path: "/api/process-orders"
+    
+#api.id: "20707447 previous" 
+api.id: "20725577"
+mule.env: "mule-default"

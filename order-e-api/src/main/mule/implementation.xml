@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<sub-flow name="Post-Order-Request-ProcessApi" doc:id="a4eda0c0-f4c4-4617-a4ce-5fee38dab7ca" >
+		<http:request method="POST" doc:name="Post-Order-Request-ProcessApi" doc:id="77b29c9b-2864-42fe-be4d-6a91e4522df7" config-ref="HTTP_Request_configuration" path="/api/process-orders" />
+	</sub-flow>
+	<sub-flow name="Get-Request-Process-Api" doc:id="f455af91-6f17-44a6-bff3-67c1288b8527" >
+		<http:request method="POST" doc:name="Get-Request to Process-Api" doc:id="1438f2ef-5855-4128-94ab-3caa0589915e" config-ref="HTTP_Request_configuration" path="/api/process-orders" >
+			<http:body ><![CDATA[#[attributes.queryParams.oderId as string]]]></http:body>
+			<http:query-params ><![CDATA[#[output application/json
+---
+{
+	"orderId" : attributes.queryParams.orderId
+}]]]></http:query-params>
+		</http:request>
+	</sub-flow>
+	<sub-flow name="Delete-Request-Process-Api" doc:id="427b9e90-e08b-4e2f-a03b-7a7d7daba28d" >
+		<http:request method="DELETE" doc:name="Delete-Request-Process-Api" doc:id="52dd9808-a887-4c07-8e77-773aeda8b169" config-ref="HTTP_Request_configuration" path="/api/process-orders" >
+			<http:query-params ><![CDATA[#[output application/java
+---
+{
+	"orderId" : vars.storeId
+}]]]></http:query-params>
+		</http:request>
+	</sub-flow>
+</mule>

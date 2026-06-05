@@ -1,0 +1,73 @@
+#%RAML 1.0
+title: Experience Orders API
+version: v1
+baseUri: http://localhost:8081/api/{version}
+mediaType: application/json
+
+types:
+  OrderRequest:
+    type: object
+    properties:
+      orderId:
+        type: string
+        required: true
+      quantity:
+        type: integer
+        minimum: 1
+        required: true
+      price:
+        type: number
+        required: true
+      countryCode:
+        type: string
+        required: true
+      phone:
+        type: string
+        required: true
+
+/orders:
+  post:
+    description: Create a new order
+    body:
+      application/json:
+        type: OrderRequest
+        example:
+          {
+            "orderId": "101",
+            "quantity": 2,
+            "price": 500,
+            "countryCode": "+91",
+            "phone": "9876543210"
+          }
+    responses:
+      201:
+        body:
+          application/json:
+            example:
+              { "message": "Order created successfully" }
+
+  get:
+    description: Get order details
+    queryParameters:
+      orderId:
+        type: string
+        required: true
+    responses:
+      200:
+        body:
+          application/json:
+            example:
+              { "orderId": 101, "status": "SUCCESS" }
+
+  delete:
+    description: Delete order
+    queryParameters:
+      orderId:
+        type: string
+        required: true
+    responses:
+      200:
+        body:
+          application/json:
+            example:
+              { "message": "Order deleted successfully" }

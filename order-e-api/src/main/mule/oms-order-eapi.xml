@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+    
+    
+	<flow name="experiencelayer-main">
+        <http:listener config-ref="experiencelayer-httpListenerConfig" path="/api/*" doc:name="Order Management Experience API Http Listener">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:router config-ref="oms-order-eapi-config" />
+		<error-handler ref="globalErrorHandler" />
+  
+    </flow>
+    <flow name="delete:\orders:oms-order-eapi-config">
+		<logger level="INFO" doc:name="Delete Flow Started" doc:id="6bc4e5a3-154b-4a5b-a806-1e5576b14e09" message="Start Logger"/>
+		<set-variable value="#[payload]" doc:name="storeId" doc:id="0fc039fc-4fe9-4252-b16a-6a0535fe2c28" variableName="storeId"/>
+		<flow-ref doc:name="Delete-Request-DB" doc:id="015b6177-e910-4d02-92df-a356ae2cfac6" name="Delete-Request-Process-Api"/>
+		<logger level="INFO" doc:name="Delete Flow Ended" doc:id="94db1361-0d28-4dcc-ac38-e7d4684a2e44" message="End Logger"/>
+		<error-handler ref="globalErrorHandler" />
+    </flow>
+    <flow name="get:\orders:oms-order-eapi-config">
+		<logger level="INFO" doc:name="Get Order Request" doc:id="207d9d00-82ee-4c1f-a87c-ca2d3cd73543" message="Start Logger"/>
+		<flow-ref doc:name="Get Order Request" doc:id="96b73f4d-0988-4ddd-881e-4880a8e2b50d" name="Get-Request-Process-Api"/>
+		<logger level="INFO" doc:name="Get Order Request" doc:id="f826d1dd-94d0-4090-97ee-78033da9cb0b" message="End Logger"/>
+		<error-handler ref="globalErrorHandler" />
+    </flow>
+    <flow name="post:\orders:application\json:oms-order-eapi-config">
+		<logger level="INFO" doc:name="Post-Order-Request" doc:id="82d4461d-6b11-477c-8d46-979560085828" message="Start Logger"/>
+		<flow-ref doc:name="Post-Order-Request-ProcessApi" doc:id="3904e0f5-086a-4c35-902e-3a644311f313" name="Post-Order-Request-ProcessApi"/>
+		<logger level="INFO" doc:name="Post-Order-Request" doc:id="b3fc5c0c-bd64-4b1c-9232-95e747187a8a" message="End Logger"/>
+		<error-handler ref="globalErrorHandler" />
+    </flow>
+</mule>
